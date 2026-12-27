@@ -7,8 +7,12 @@
   const navLinks = document.getElementById('nav-links');
   const progressBar = document.getElementById('progress-bar');
   const floatingTop = document.getElementById('floating-top');
+  const hero = document.querySelector('.hero');
 
-  // --- Scroll state: header, progress bar, floating back-to-top ---
+  // --- Scroll state: header, progress bar, floating back-to-top, nav hide, hero parallax ---
+  let lastY = window.scrollY;
+  let ticking = false;
+
   function onScroll() {
     const y = window.scrollY;
     const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -17,9 +21,36 @@
     header.classList.toggle('scrolled', y > 20);
     if (progressBar) progressBar.style.width = pct + '%';
     if (floatingTop) floatingTop.classList.toggle('visible', y > 700);
+
+    // Hide the floating nav while scrolling down, reveal it on the way up
+    const menuOpen = navLinks.classList.contains('open');
+    const focusInside = header.contains(document.activeElement);
+    if (!menuOpen && !focusInside && y > 260 && y > lastY + 4) {
+      header.classList.add('nav-hidden');
+    } else if (y < lastY - 4 || y < 160 || menuOpen || focusInside) {
+      header.classList.remove('nav-hidden');
+    }
+    lastY = y;
+
+    // Hero parallax (only while the hero is anywhere near the viewport)
+    if (hero) {
+      const heroRange = window.innerHeight * 1.5;
+      const p = y <= heroRange ? Math.max(0, y) : heroRange;
+      hero.style.setProperty('--parallax', p.toFixed(1));
+    }
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
+
+  function requestScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      onScroll();
+      ticking = false;
+    });
+  }
+
+  window.addEventListener('scroll', requestScroll, { passive: true });
+  window.addEventListener('resize', requestScroll, { passive: true });
   onScroll();
 
   // --- Mobile menu ---
@@ -35,6 +66,7 @@
     toggle.classList.toggle('active', isOpen);
     toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    if (isOpen) header.classList.remove('nav-hidden');
   });
 
   navLinks.querySelectorAll('a').forEach(function (link) {
@@ -64,6 +96,61 @@
       });
     }, { rootMargin: '-30% 0px -60% 0px', threshold: 0 });
     sections.forEach(function (s) { observer.observe(s); });
+  }
+
+  // --- Scroll-reveal animations ---
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealSelector = [
+    '.section-header',
+    '.depth-subhead',
+    '.filter-bar',
+    '.overview-card',
+    '.timeline-item',
+    '.origin-note',
+    '.dossier-card',
+    '.dossier-aside',
+    '.power-card',
+    '.powers-note',
+    '.limit-item',
+    '.compare-wrap',
+    '.arsenal-card',
+    '.variant-card',
+    '.filter-empty',
+    '.comic-cover',
+    '.comic-item',
+    '.read-card',
+    '.creators-strip',
+    '.movie-card',
+    '.movies-note',
+    '.media-card',
+    '.relations-heading',
+    '.relation-card',
+    '.fact-card',
+    '.facts-action',
+    '.quote-banner-inner'
+  ].join(', ');
+
+  const revealEls = Array.from(document.querySelectorAll(revealSelector));
+
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach(function (el) { el.classList.add('in-view'); });
+  } else {
+    const revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in-view');
+        revealObserver.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
+    revealEls.forEach(function (el) {
+      // Stagger cards inside the same parent for a wave effect
+      const siblings = Array.from(el.parentElement ? el.parentElement.children : []);
+      const idx = Math.max(0, siblings.filter(function (s) { return s.matches && s.matches(revealSelector); }).indexOf(el));
+      el.style.setProperty('--reveal-delay', Math.min(idx, 5) * 80 + 'ms');
+      el.classList.add('reveal');
+      revealObserver.observe(el);
+    });
   }
 
   // --- Variant filter chips + search ---
@@ -182,7 +269,7 @@
       factCards.forEach(function (c) { c.classList.remove('fact-highlight'); });
       const chosen = factCards[next];
       chosen.classList.add('fact-highlight');
-      chosen.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      chosen.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
       window.setTimeout(function () { chosen.classList.remove('fact-highlight'); }, 2400);
     });
   }
