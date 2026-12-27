@@ -53,6 +53,13 @@
   window.addEventListener('resize', requestScroll, { passive: true });
   onScroll();
 
+  // Trigger hero entrance transition after first paint (with a safety fallback)
+  function revealHero() { document.documentElement.classList.add('hero-ready'); }
+  window.requestAnimationFrame(function () {
+    window.requestAnimationFrame(revealHero);
+  });
+  window.setTimeout(revealHero, 450);
+
   // --- Mobile menu ---
   function closeMenu() {
     navLinks.classList.remove('open');
