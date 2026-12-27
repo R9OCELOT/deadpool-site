@@ -2205,10 +2205,8 @@ button {
   box-shadow: 0 22px 42px -14px rgba(255, 59, 78, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 .btn-ghost {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.07);
   border-color: rgba(255, 255, 255, 0.24);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
 }
 .btn-ghost:hover { background: rgba(255, 255, 255, 0.11); border-color: rgba(245, 194, 91, 0.6); color: #fff; transform: translateY(-3px); }
 
@@ -2216,7 +2214,7 @@ button {
 .stat-num { color: var(--accent-gold); text-shadow: 0 6px 22px rgba(245, 194, 91, 0.25); }
 .stat-label { color: #bdb6ae; }
 .hero-tagline { color: #f0dcc4; letter-spacing: 0.16em; }
-.hero-emblem { filter: drop-shadow(0 28px 50px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 40px rgba(255, 59, 78, 0.22)); }
+.hero-emblem { filter: none; }
 .scroll-hint { color: #d8c9b8; }
 
 /* Hero entrance (JS adds .hero-ready after first paint) */
@@ -2228,8 +2226,7 @@ button {
 .js .hero-art {
   opacity: 0;
   transform: translate3d(0, 34px, 0);
-  filter: blur(8px);
-  transition: opacity 0.9s var(--ease-out-soft), transform 0.9s var(--ease-out-soft), filter 0.9s var(--ease-out-soft);
+  transition: opacity 0.9s var(--ease-out-soft), transform 0.9s var(--ease-out-soft);
 }
 .js .hero-art { transform: translate3d(0, 20px, 0) scale(0.94); }
 .js .hero-copy > *:nth-child(1) { transition-delay: 0.06s; }
@@ -2242,11 +2239,19 @@ button {
 .js.hero-ready .hero-art {
   opacity: 1;
   transform: translate3d(0, 0, 0);
-  filter: blur(0);
 }
 .js.hero-ready .hero-art { transform: translate3d(0, 0, 0) scale(1); }
 .hero-emblem { transform: translate3d(0, calc(var(--parallax, 0) * 0.1px), 0); will-change: transform; }
-.hero-emblem svg { animation: floaty 7s ease-in-out infinite; }
+.hero-emblem svg {
+  animation: floaty 7s ease-in-out infinite;
+  filter: drop-shadow(0 28px 50px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 40px rgba(255, 59, 78, 0.22));
+  will-change: transform;
+}
+/* When the hero is scrolled out of view: stop the float loop and free its GPU layers */
+.hero-sleep .hero-emblem svg { animation-play-state: paused; }
+.hero-sleep .hero-emblem,
+.hero-sleep .hero-emblem svg,
+.hero-sleep .hero-bg-text { will-change: auto; }
 
 /* ---------- Section backgrounds ---------- */
 .section { position: relative; padding: 112px 0; overflow: hidden; }
@@ -2295,8 +2300,7 @@ button {
 .creators-strip,
 .arsenal-card {
   transition: transform 0.45s var(--ease-out-soft), box-shadow 0.45s var(--ease-out-soft),
-    border-color 0.35s ease, background 0.35s ease;
-  will-change: transform;
+    border-color 0.35s ease;
 }
 
 /* Dark glass cards */
@@ -2310,19 +2314,15 @@ button {
 .comic-item,
 .powers-note,
 .movies-note {
-  background: linear-gradient(155deg, rgba(34, 34, 44, 0.6) 0%, rgba(13, 13, 18, 0.5) 100%);
+  background: linear-gradient(155deg, rgba(34, 34, 44, 0.76) 0%, rgba(13, 13, 18, 0.66) 100%);
   border: 1px solid var(--glass-border);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
   box-shadow: var(--shadow-float);
   border-radius: var(--radius-card);
 }
 .profile-card,
 .dossier-aside {
-  background: linear-gradient(160deg, rgba(70, 18, 26, 0.62) 0%, rgba(18, 12, 15, 0.56) 100%);
+  background: linear-gradient(160deg, rgba(74, 20, 28, 0.78) 0%, rgba(18, 12, 15, 0.72) 100%);
   border: 1px solid rgba(255, 59, 78, 0.34);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
   box-shadow: var(--shadow-float);
   border-radius: var(--radius-card);
 }
@@ -2340,10 +2340,8 @@ button {
 .timeline-item,
 .arsenal-card,
 .relation-card {
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.13) 0%, rgba(20, 5, 8, 0.22) 100%);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.16) 0%, rgba(20, 5, 8, 0.3) 100%);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
   box-shadow: 0 22px 46px -24px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   border-radius: var(--radius-card);
 }
@@ -2356,10 +2354,8 @@ button {
 .read-card,
 .creators-strip,
 .comic-item {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.42) 100%);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.58) 100%);
   border: 1px solid var(--glass-border-light);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
   box-shadow: var(--shadow-float-light);
   border-radius: var(--radius-card);
 }
@@ -2413,12 +2409,10 @@ button {
   padding: 22px 26px;
 }
 .origin-note {
-  background: rgba(0, 0, 0, 0.2);
+  background: rgba(0, 0, 0, 0.26);
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-left: 3px solid #ffe3ad;
   border-radius: var(--radius-sm);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
 }
 .timeline::before { display: none; }
 .timeline-marker {
@@ -2442,13 +2436,11 @@ button {
 
 .limit-item { padding: 22px; }
 .limit-num { color: var(--accent-gold); }
-.compare-table { background: rgba(14, 14, 20, 0.52); }
+.compare-table { background: rgba(14, 14, 20, 0.62); }
 .table-scroll {
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-card);
-  background: rgba(14, 14, 20, 0.35);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
+  background: rgba(14, 14, 20, 0.42);
   box-shadow: var(--shadow-float);
 }
 .compare-table thead th {
@@ -2458,9 +2450,8 @@ button {
 .compare-table tbody th { color: #ffc3c6; }
 
 .arsenal-icon {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.14);
   border-color: rgba(255, 255, 255, 0.28);
-  backdrop-filter: blur(8px);
 }
 .arsenal-card p { color: #f8ecea; }
 
@@ -2468,13 +2459,12 @@ button {
 .variant-origin { color: var(--accent-gold); }
 .variant-card h3 { color: #fff; }
 .filter-empty {
-  background: rgba(20, 12, 14, 0.5);
+  background: rgba(20, 12, 14, 0.62);
   border: 1px dashed rgba(255, 59, 78, 0.45);
   border-radius: var(--radius-card);
-  backdrop-filter: blur(12px);
 }
 .chip { border-radius: 999px; padding: 10px 18px; background: rgba(255, 255, 255, 0.04); }
-.chip-light { background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(8px); }
+.chip-light { background: rgba(255, 255, 255, 0.62); }
 .chip.active,
 .chip-light.active {
   background: linear-gradient(135deg, #ff4b5c, #b3121f);
@@ -2484,10 +2474,8 @@ button {
 .search-box input {
   border-radius: 999px;
   padding: 11px 18px;
-  background: rgba(128, 128, 140, 0.14);
+  background: rgba(128, 128, 140, 0.2);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
 }
 .search-box input:focus { outline: none; border-color: var(--red-bright); box-shadow: 0 0 0 3px rgba(255, 59, 78, 0.22); }
 
@@ -2517,7 +2505,7 @@ button {
 .quote-text { color: #fbf6f0; }
 .quote-attrib { color: var(--accent-gold); }
 .quote-attrib span { color: #b6aaa4; }
-.quote-btn { border-color: rgba(255, 255, 255, 0.26); background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(8px); }
+.quote-btn { border-color: rgba(255, 255, 255, 0.26); background: rgba(255, 255, 255, 0.06); }
 .quote-dot.active { background: var(--accent-gold); }
 
 /* ---------- Footer ---------- */
@@ -2531,10 +2519,17 @@ button {
 .back-to-top:hover { color: var(--accent-gold); }
 
 /* ---------- Floating widgets ---------- */
-.progress-bar { height: 3px; background: linear-gradient(90deg, var(--red-deep), var(--red-bright) 55%, var(--accent-gold)); box-shadow: 0 0 14px rgba(255, 59, 78, 0.65); }
+.progress-bar {
+  height: 3px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  will-change: transform;
+  background: linear-gradient(90deg, var(--red-deep), var(--red-bright) 55%, var(--accent-gold));
+  box-shadow: 0 0 14px rgba(255, 59, 78, 0.65);
+}
 .floating-top {
   background: linear-gradient(135deg, rgba(255, 75, 92, 0.95), rgba(179, 18, 31, 0.95));
-  backdrop-filter: blur(10px);
   box-shadow: 0 14px 34px -10px rgba(255, 59, 78, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 .floating-top:hover { background: linear-gradient(135deg, #ff6272, #c8172a); transform: translateY(-4px) scale(1.04); box-shadow: 0 20px 40px -10px rgba(255, 59, 78, 0.8); }
@@ -2547,8 +2542,8 @@ button {
   animation-delay: var(--reveal-delay, 0ms);
 }
 @keyframes revealUp {
-  from { opacity: 0; transform: translate3d(0, 38px, 0) scale(0.985); filter: blur(8px); }
-  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+  from { opacity: 0; transform: translate3d(0, 32px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 /* ---------- Parallax hooks (values set from JS) ---------- */

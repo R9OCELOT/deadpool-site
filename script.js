@@ -8,20 +8,25 @@
   const progressBar = document.getElementById('progress-bar');
   const floatingTop = document.getElementById('floating-top');
   const hero = document.querySelector('.hero');
+  const heroBgText = hero ? hero.querySelector('.hero-bg-text') : null;
+  const heroCopy = hero ? hero.querySelector('.hero-copy') : null;
+  const heroEmblem = hero ? hero.querySelector('.hero-emblem') : null;
   let checkReveals = null;
+  let recomputeRevealOffsets = null;
 
   // --- Scroll state: header, progress bar, floating back-to-top, nav hide, hero parallax ---
   let lastY = window.scrollY;
+  let lastParallax = -1;
   let ticking = false;
 
   function onScroll() {
-    if (checkReveals) checkReveals();
     const y = window.scrollY;
+    if (checkReveals) checkReveals(y);
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const pct = max > 0 ? Math.min(100, Math.max(0, (y / max) * 100)) : 0;
 
     header.classList.toggle('scrolled', y > 20);
-    if (progressBar) progressBar.style.width = pct + '%';
+    if (progressBar) progressBar.style.transform = 'scaleX(' + (pct / 100).toFixed(4) + ')';
     if (floatingTop) floatingTop.classList.toggle('visible', y > 700);
 
     // Hide the floating nav while scrolling down, reveal it on the way up
@@ -34,11 +39,22 @@
     }
     lastY = y;
 
-    // Hero parallax (only while the hero is anywhere near the viewport)
+    // Hero parallax (only while the hero is anywhere near the viewport).
+    // Transforms are written directly to the three layers so the custom property
+    // doesn't invalidate the whole hero subtree on every scroll frame.
     if (hero) {
-      const heroRange = window.innerHeight * 1.5;
+      const vh = window.innerHeight;
+      const heroRange = vh * 1.5;
       const p = y <= heroRange ? Math.max(0, y) : heroRange;
-      hero.style.setProperty('--parallax', p.toFixed(1));
+      const rounded = Math.round(p);
+      if (rounded !== lastParallax) {
+        if (heroBgText) heroBgText.style.transform = 'translate3d(' + (-Math.round(rounded * 0.28)) + 'px,0,0)';
+        if (heroCopy) heroCopy.style.transform = 'translate3d(0,' + Math.round(rounded * 0.06) + 'px,0)';
+        if (heroEmblem) heroEmblem.style.transform = 'translate3d(0,' + Math.round(rounded * 0.1) + 'px,0)';
+        lastParallax = rounded;
+      }
+      // Once the hero is well out of view, pause its float animation and drop its GPU layers
+      hero.classList.toggle('hero-sleep', y > vh * 1.35);
     }
   }
 
@@ -153,24 +169,46 @@
       el.classList.add('reveal');
     });
 
-    // Position-driven reveal: immune to fast jumps (End key, scrollbar drag, anchor links)
+    // Position-driven reveal using cached document offsets (no layout reads per
+    // scroll frame). Immune to fast jumps (End key, scrollbar drag, anchor links)
     // where IntersectionObserver callbacks can be coalesced and miss elements.
-    let pending = revealEls.slice();
-    checkReveals = function () {
-      if (!pending.length) return;
-      const trigger = window.innerHeight * 0.92;
-      const remaining = [];
-      pending.forEach(function (el) {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < trigger) {
-          el.classList.add('in-view');
-        } else {
-          remaining.push(el);
-        }
+    let pending = revealEls.map(function (el) { return { el: el, top: 0 }; });
+    let viewportH = window.innerHeight;
+
+    function measureRevealOffsets() {
+      viewportH = window.innerHeight;
+      const sy = window.scrollY || window.pageYOffset || 0;
+      pending.forEach(function (item) {
+        item.top = item.el.getBoundingClientRect().top + sy;
       });
+    }
+
+    checkReveals = function (y) {
+      if (!pending.length) return;
+      if (window.innerHeight !== viewportH) measureRevealOffsets();
+      const scrollY = typeof y === 'number' ? y : (window.scrollY || 0);
+      const limit = scrollY + viewportH * 0.92;
+      const remaining = [];
+      for (let i = 0; i < pending.length; i++) {
+        const item = pending[i];
+        if (item.top < limit) {
+          item.el.classList.add('in-view');
+        } else {
+          remaining.push(item);
+        }
+      }
       pending = remaining;
     };
-    checkReveals();
+
+    // Layout below can shift when filters hide cards — re-measure the remaining ones
+    recomputeRevealOffsets = function () {
+      if (!pending.length) return;
+      measureRevealOffsets();
+      checkReveals(window.scrollY || 0);
+    };
+
+    measureRevealOffsets();
+    checkReveals(window.scrollY || 0);
   }
 
   // --- Variant filter chips + search ---
@@ -192,6 +230,7 @@
       if (visible) shown++;
     });
     if (variantEmpty) variantEmpty.hidden = shown !== 0;
+    if (recomputeRevealOffsets) recomputeRevealOffsets();
   }
 
   variantChips.forEach(function (chip) {
@@ -215,6 +254,7 @@
         const cats = (card.dataset.readCategory || '').split(' ');
         card.hidden = filter !== 'all' && !cats.includes(filter);
       });
+      if (recomputeRevealOffsets) recomputeRevealOffsets();
     });
   });
 
