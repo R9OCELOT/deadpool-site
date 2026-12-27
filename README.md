@@ -30,9 +30,11 @@ Then visit `http://localhost:8000`.
 
 > **Note:** Free GitHub accounts require the repository to be **public** for GitHub Pages. Private-repository Pages hosting requires GitHub Pro, Team, or Enterprise.
 
-## Google Analytics (GA4)
+## Analytics / Google Tag Manager
 
-To enable analytics, add the GA4 snippet inside `<head>` in `index.html`, replacing `G-XXXXXXXXXX` with your **Measurement ID** (Admin → Data streams → Web stream → Measurement ID):
+This site includes the **Google Tag Manager** container `GTM-W2FQ9CVM` (head snippet + noscript iframe). To collect Google Analytics data, configure a **Google Analytics 4 (GA4) tag** inside that GTM container with your Measurement ID (`G-...`, found in GA4 → Admin → Data streams → Web stream), then **Publish** the container.
+
+Alternatively, you can bypass GTM and add the standard `gtag.js` snippet directly inside `<head>` in `index.html`, replacing `G-XXXXXXXXXX` with your Measurement ID:
 
 ```html
 <!-- Google tag (gtag.js) -->
@@ -45,7 +47,7 @@ To enable analytics, add the GA4 snippet inside `<head>` in `index.html`, replac
 </script>
 ```
 
-Analytics will only record once the site is served over `http(s)` (local `file://` hits are not tracked reliably).
+Analytics only records when the site is served over `http(s)` (local `file://` hits aren't tracked reliably). You can verify GTM firing with the **Tag Assistant** Chrome extension or GTM's Preview mode.
 
 ## Disclaimer
 
