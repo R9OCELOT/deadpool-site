@@ -6,7 +6,7 @@ A single-page fan-made informational website about Marvel's Deadpool (Wade Wilso
 
 - `index.html` — page structure and content (origin, biography/psyche, powers & limits, arsenal, variants, comics & reading guide, films & other media, allies & enemies, trivia, quotes)
 - `styles.css` — responsive red/black comic-inspired styling
-- `script.js` — reading progress bar, active nav highlighting, variant search & filters, reading-guide filters, quote rotator, random fact highlight, mobile menu
+- `script.js` — floating nav hide/show, reading progress bar, active nav highlighting, scroll-reveal & hero parallax, variant search & filters, reading-guide filters, quote rotator, random fact highlight, mobile menu
 - `favicon.svg` — Deadpool mask icon
 - `.nojekyll` — tells GitHub Pages to serve files as-is
 - `.github/workflows/deploy.yml` — GitHub Pages deployment workflow
