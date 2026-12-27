@@ -8,12 +8,14 @@
   const progressBar = document.getElementById('progress-bar');
   const floatingTop = document.getElementById('floating-top');
   const hero = document.querySelector('.hero');
+  let checkReveals = null;
 
   // --- Scroll state: header, progress bar, floating back-to-top, nav hide, hero parallax ---
   let lastY = window.scrollY;
   let ticking = false;
 
   function onScroll() {
+    if (checkReveals) checkReveals();
     const y = window.scrollY;
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const pct = max > 0 ? Math.min(100, Math.max(0, (y / max) * 100)) : 0;
@@ -51,6 +53,7 @@
 
   window.addEventListener('scroll', requestScroll, { passive: true });
   window.addEventListener('resize', requestScroll, { passive: true });
+  window.addEventListener('load', requestScroll);
   onScroll();
 
   // Trigger hero entrance transition after first paint (with a safety fallback)
@@ -139,25 +142,35 @@
 
   const revealEls = Array.from(document.querySelectorAll(revealSelector));
 
-  if (reduceMotion || !('IntersectionObserver' in window)) {
+  if (reduceMotion) {
     revealEls.forEach(function (el) { el.classList.add('in-view'); });
   } else {
-    const revealObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('in-view');
-        revealObserver.unobserve(entry.target);
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-
+    // Stagger cards inside the same parent for a wave effect
     revealEls.forEach(function (el) {
-      // Stagger cards inside the same parent for a wave effect
       const siblings = Array.from(el.parentElement ? el.parentElement.children : []);
       const idx = Math.max(0, siblings.filter(function (s) { return s.matches && s.matches(revealSelector); }).indexOf(el));
       el.style.setProperty('--reveal-delay', Math.min(idx, 5) * 80 + 'ms');
       el.classList.add('reveal');
-      revealObserver.observe(el);
     });
+
+    // Position-driven reveal: immune to fast jumps (End key, scrollbar drag, anchor links)
+    // where IntersectionObserver callbacks can be coalesced and miss elements.
+    let pending = revealEls.slice();
+    checkReveals = function () {
+      if (!pending.length) return;
+      const trigger = window.innerHeight * 0.92;
+      const remaining = [];
+      pending.forEach(function (el) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < trigger) {
+          el.classList.add('in-view');
+        } else {
+          remaining.push(el);
+        }
+      });
+      pending = remaining;
+    };
+    checkReveals();
   }
 
   // --- Variant filter chips + search ---
