@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Everything you need to know about Deadpool — the Merc with a Mouth. Origin, powers, comics, movies, allies, enemies, and fun facts.">
+  <title>Deadpool | The Merc with a Mouth</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Top Nav -->
+  <header class="site-header" id="site-header">
+    <nav class="nav container">
+      <a class="brand" href="#top" aria-label="Deadpool home">
+        <span class="brand-icon" aria-hidden="true">
+          <!-- Simple Deadpool-style mask icon -->
+          <svg viewBox="0 0 64 64" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
+            <circle cx="32" cy="32" r="30" fill="#1a0a0a" stroke="#c41e2a" stroke-width="3"/>
+            <path d="M14 18C20 14 28 13 32 13C36 13 44 14 50 18L46 48C42 52 37 54 32 54C27 54 22 52 18 48L14 18Z" fill="#c41e2a"/>
+            <path d="M20 22L30 26L29 44L22 46L20 22Z" fill="#111"/>
+            <path d="M44 22L34 26L35 44L42 46L44 22Z" fill="#111"/>
+            <ellipse cx="25.5" cy="34" rx="3.2" ry="5.5" fill="#f5f5f5"/>
+            <ellipse cx="38.5" cy="34" rx="3.2" ry="5.5" fill="#f5f5f5"/>
+          </svg>
+        </span>
+        <span class="brand-text">DEADPOOL</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#origin">Origin</a></li>
+        <li><a href="#powers">Powers</a></li>
+        <li><a href="#comics">Comics</a></li>
+        <li><a href="#movies">Movies</a></li>
+        <li><a href="#allies">Allies & Enemies</a></li>
+        <li><a href="#facts">Fun Facts</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <main id="top">
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-bg-text">DEADPOOL</div>
+        <div class="hero-splatter hero-splatter-a"></div>
+        <div class="hero-splatter hero-splatter-b"></div>
+      </div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Marvel Comics &bull; Est. 1991</p>
+          <h1 class="hero-title">
+            <span class="hero-title-top">The Merc with a</span>
+            <span class="hero-title-main">MOUTH</span>
+          </h1>
+          <p class="hero-lead">
+            Wade Winston Wilson — a.k.a. <strong>Deadpool</strong> — is Marvel's most unpredictable
+            antihero: a disfigured, fast-healing mercenary who breaks the fourth wall, cracks
+            terrible jokes, and somehow keeps saving the day (mostly by accident).
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#overview">Meet Wade Wilson</a>
+            <a class="btn btn-ghost" href="#movies">See the Movies</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <span class="stat-num">1991</span>
+              <span class="stat-label">First appearance</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">∞</span>
+              <span class="stat-label">Bad jokes per minute</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">#1</span>
+              <span class="stat-label">Regenerative factor</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-emblem">
+            <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Deadpool emblem">
+              <defs>
+                <radialGradient id="maskGlow" cx="40%" cy="35%" r="70%">
+                  <stop offset="0%" stop-color="#e63946"/>
+                  <stop offset="100%" stop-color="#8b1219"/>
+                </radialGradient>
+                <filter id="shadow" x="-10%" y="-10%" width="130%" height="140%">
+                  <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#000" flood-opacity="0.5"/>
+                </filter>
+              </defs>
+              <circle cx="160" cy="160" r="150" fill="#120808" stroke="#c41e2a" stroke-width="6"/>
+              <circle cx="160" cy="160" r="132" fill="none" stroke="#2a1414" stroke-width="2"/>
+              <g filter="url(#shadow)">
+                <path d="M70 90C100 68 135 60 160 60C185 60 220 68 250 90L228 238C208 262 185 272 160 272C135 272 112 262 92 238L70 90Z" fill="url(#maskGlow)"/>
+                <!-- left eye patch -->
+                <path d="M95 112L150 132L145 218L105 228L95 112Z" fill="#141414"/>
+                <!-- right eye patch -->
+                <path d="M225 112L170 132L175 218L215 228L225 112Z" fill="#141414"/>
+                <!-- eyes -->
+                <ellipse cx="124" cy="168" rx="16" ry="28" fill="#f2f2f2"/>
+                <ellipse cx="196" cy="168" rx="16" ry="28" fill="#f2f2f2"/>
+                <!-- eye shine -->
+                <ellipse cx="119" cy="158" rx="4" ry="7" fill="#ffffff" opacity="0.7"/>
+                <ellipse cx="191" cy="158" rx="4" ry="7" fill="#ffffff" opacity="0.7"/>
+                <!-- seam lines -->
+                <line x1="160" y1="62" x2="160" y2="92" stroke="#6d1018" stroke-width="3" stroke-linecap="round"/>
+                <line x1="160" y1="240" x2="160" y2="270" stroke="#6d1018" stroke-width="3" stroke-linecap="round"/>
+              </g>
+              <!-- crossed swords behind -->
+              <g opacity="0.35" stroke="#d4a0a0" stroke-width="5" stroke-linecap="round">
+                <line x1="40" y1="280" x2="280" y2="40"/>
+                <line x1="280" y1="280" x2="40" y2="40"/>
+                <rect x="30" y="268" width="28" height="10" rx="2" fill="#d4a0a0" stroke="none" transform="rotate(-45 44 273)"/>
+                <rect x="262" y="268" width="28" height="10" rx="2" fill="#d4a0a0" stroke="none" transform="rotate(45 276 273)"/>
+              </g>
+            </svg>
+          </div>
+          <p class="hero-tagline">"Maximum effort."</p>
+        </div>
+      </div>
+      <a class="scroll-hint" href="#overview" aria-label="Scroll to content">
+        <span>Scroll</span>
+        <svg width="16" height="24" viewBox="0 0 16 24" fill="none" aria-hidden="true"><path d="M8 4v14m0 0l-5-5m5 5l5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </a>
+    </section>
+
+    <!-- Overview -->
+    <section class="section section-dark" id="overview">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">The Basics</p>
+          <h2 class="section-title">Who is <span class="accent">Deadpool</span>?</h2>
+          <p class="section-lead">Part mercenary, part mutant experiment, part walking punchline — and somehow one of Marvel's most beloved characters.</p>
+        </div>
+        <div class="overview-grid">
+          <div class="overview-card overview-card-main">
+            <h3>Wade Winston Wilson</h3>
+            <p>
+              Deadpool is an antihero appearing in American comic books published by Marvel Comics.
+              Created by writer <strong>Fabian Nicieza</strong> and artist <strong>Rob Liefeld</strong>,
+              he first appeared in <em>The New Mutants</em> #98 (cover-dated February 1991).
+            </p>
+            <p>
+              Initially introduced as a supervillain hired to take down the New Mutants and X-Force,
+              Deadpool evolved into a wisecracking, morally ambiguous antihero. He's famous for his
+              tendency to <strong>break the fourth wall</strong> — talking directly to readers and
+              acknowledging he's a fictional character — a trait that sets him apart from almost
+              everyone else in the Marvel universe.
+            </p>
+            <p>
+              Beneath the jokes and chaos is a deeply scarred man: a former Special Forces operative
+              turned mercenary who volunteered for a rogue experiment to cure his terminal cancer.
+              The experiment gave him an extraordinary healing factor but left him horribly disfigured
+              and mentally unstable. He took the name "Deadpool" and never looked back.
+            </p>
+          </div>
+          <div class="overview-card profile-card">
+            <h3 class="profile-title">Quick Profile</h3>
+            <dl class="profile-list">
+              <div class="profile-row"><dt>Real Name</dt><dd>Wade Winston Wilson</dd></div>
+              <div class="profile-row"><dt>Alias</dt><dd>Deadpool, Merc with a Mouth</dd></div>
+              <div class="profile-row"><dt>Creators</dt><dd>Fabian Nicieza &amp; Rob Liefeld</dd></div>
+              <div class="profile-row"><dt>First Appearance</dt><dd><em>New Mutants</em> #98 (Feb. 1991)</dd></div>
+              <div class="profile-row"><dt>Publisher</dt><dd>Marvel Comics</dd></div>
+              <div class="profile-row"><dt>Affiliations</dt><dd>X-Force, Avengers, X-Men, Thunderbolts</dd></div>
+              <div class="profile-row"><dt>Base</dt><dd>Mobile (often New York)</dd></div>
+              <div class="profile-row"><dt>Occupation</dt><dd>Mercenary, antihero</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Origin -->
+    <section class="section section-red" id="origin">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <p class="eyebrow">Origin Story</p>
+            <h2 class="section-title">How Wade Wilson became <span class="accent-light">Deadpool</span></h2>
+          </div>
+          <p class="section-lead section-lead-side">A story of cancer, a cruel experiment, and a man who refused to stay dead.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-marker"><span>1</span></div>
+            <div class="timeline-content">
+              <h3>The Soldier &amp; the Mercenary</h3>
+              <p>Wade Wilson served as a Special Forces operative before becoming a highly skilled mercenary for hire. He was good at his job — maybe too good — but his life took a devastating turn when he was diagnosed with terminal cancer.</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-marker"><span>2</span></div>
+            <div class="timeline-content">
+              <h3>The Weapon X Program</h3>
+              <p>Desperate for a cure, Wade volunteered for the clandestine <strong>Weapon X</strong> program (the same program that experimented on Wolverine). Scientists attempted to awaken a latent mutant healing factor in his body by subjecting him to extreme stress and torture.</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-marker"><span>3</span></div>
+            <div class="timeline-content">
+              <h3>The "Hospice"</h3>
+              <p>When the experiment failed to cure his cancer, Wade was sent to a facility where failed subjects were kept. There, inmates ran a "deadpool" — a betting pool on who would die next. Wade was tormented by the sadistic attendant Ajax (Francis Freeman), who pushed him past the breaking point.</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-marker"><span>4</span></div>
+            <div class="timeline-content">
+              <h3>Rebirth as Deadpool</h3>
+              <p>The trauma finally triggered Wade's healing factor, curing his cancer but leaving his entire body horrifically scarred. He escaped the facility, took the name <strong>Deadpool</strong> from the betting pool, and began his new life as a costumed mercenary — unkillable, unhinged, and unforgettable.</p>
+            </div>
+          </article>
+        </div>
+        <p class="origin-note">
+          <span class="note-label">Note:</span> Like many comic characters, Deadpool's exact origin has been retold and tweaked over the years. Wade himself is an unreliable narrator — and he likes it that way.
+        </p>
+      </div>
+    </section>
+
+    <!-- Powers & Abilities -->
+    <section class="section section-dark" id="powers">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Powers &amp; Abilities</p>
+          <h2 class="section-title">Built to <span class="accent">survive</span></h2>
+          <p class="section-lead">Deadpool isn't the strongest or the fastest — but he is ridiculously hard to put down, and he's very good at making it your problem.</p>
+        </div>
+        <div class="powers-grid">
+          <article class="power-card">
+            <div class="power-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v18M5 7l7-4 7 4M5 7v6c0 5 7 8 7 8s7-3 7-8V7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Accelerated Healing Factor</h3>
+            <p>His signature power. Deadpool can regenerate damaged or destroyed tissue at superhuman speed, recover from grievous wounds, and survive injuries that would be fatal to anyone else. It also makes him extremely resistant to toxins and diseases.</p>
+          </article>
+          <article class="power-card">
+            <div class="power-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Extended Longevity</h3>
+            <p>His healing factor dramatically slows his aging. Combined with his regeneration, it makes him functionally near-immortal — a fact that has been played for both drama and comedy across his stories.</p>
+          </article>
+          <article class="power-card">
+            <div class="power-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 4l-8 9h6l-2 7 8-10h-6l2-6z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Superhuman Conditioning</h3>
+            <p>Beyond healing, Wade possesses enhanced stamina, agility, and reflexes. He can push his body far beyond normal human limits and keep fighting long after others would collapse.</p>
+          </article>
+          <article class="power-card">
+            <div class="power-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3l12 18M18 3L6 21" stroke-linecap="round"/><path d="M4 7h4M16 7h4M4 17h4M16 17h4" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Master Martial Artist</h3>
+            <p>An elite hand-to-hand combatant trained in multiple martial arts. His unpredictable, chaotic fighting style makes him dangerous even against more disciplined and powerful opponents.</p>
+          </article>
+          <article class="power-card">
+            <div class="power-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Weapons Expert &amp; Marksman</h3>
+            <p>Deadpool is proficient with virtually every weapon imaginable — swords, firearms, explosives, and improvised objects. His dual katanas and twin pistols are his iconic loadout.</p>
+          </article>
+          <article class="power-card">
+            <div class="power-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v10H7l-3 3V5z" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke-linecap="round"/></svg>
+            </div>
+            <h3>Fourth-Wall Awareness</h3>
+            <p>His most unusual "power." Deadpool knows he's in a comic (or a movie). He talks to the audience, comments on the story, and uses this meta-awareness in ways that confuse both enemies and allies.</p>
+          </article>
+        </div>
+        <div class="powers-note">
+          <p><strong>The trade-off:</strong> The same healing factor that keeps him alive also fuels his mental instability and leaves his cancer in a constant state of destruction and regeneration — the source of his scarred appearance.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comics -->
+    <section class="section section-light" id="comics">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Comic Book History</p>
+          <h2 class="section-title">From villain to <span class="accent">fan favorite</span></h2>
+          <p class="section-lead">Deadpool's journey through Marvel Comics turned a one-off mercenary into one of the publisher's most popular characters.</p>
+        </div>
+        <div class="comics-layout">
+          <div class="comics-featured">
+            <div class="comic-cover" aria-hidden="true">
+              <div class="comic-cover-inner">
+                <div class="comic-cover-top">
+                  <span class="comic-publisher">MARVEL COMICS</span>
+                  <span class="comic-issue">#98</span>
+                </div>
+                <div class="comic-cover-art">
+                  <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="100" cy="100" r="90" fill="#1a0a0a" stroke="#c41e2a" stroke-width="4"/>
+                    <path d="M45 58C63 42 84 36 100 36C116 36 137 42 155 58L142 150C130 165 115 172 100 172C85 172 70 165 58 150L45 58Z" fill="#c41e2a"/>
+                    <path d="M60 72L93 84L90 138L66 144L60 72Z" fill="#141414"/>
+                    <path d="M140 72L107 84L110 138L134 144L140 72Z" fill="#141414"/>
+                    <ellipse cx="77" cy="106" rx="10" ry="18" fill="#f2f2f2"/>
+                    <ellipse cx="123" cy="106" rx="10" ry="18" fill="#f2f2f2"/>
+                  </svg>
+                </div>
+                <div class="comic-cover-title">THE NEW MUTANTS</div>
+                <div class="comic-cover-sub">First appearance of Deadpool!</div>
+                <div class="comic-cover-date">FEB. 1991</div>
+              </div>
+            </div>
+            <p class="comic-caption">A stylized tribute to <em>The New Mutants</em> #98 (1991), Deadpool's first appearance.</p>
+          </div>
+          <div class="comics-list">
+            <article class="comic-item">
+              <span class="comic-year">1991</span>
+              <div class="comic-body">
+                <h3>The New Mutants #98</h3>
+                <p>Deadpool debuts as a villain, hired to attack Cable and the New Mutants. Created by Rob Liefeld and Fabian Nicieza, his wisecracking personality was evident from the start.</p>
+              </div>
+            </article>
+            <article class="comic-item">
+              <span class="comic-year">1993</span>
+              <div class="comic-body">
+                <h3>First Solo Miniseries</h3>
+                <p><em>Deadpool: The Circle Chase</em> gives Wade his first solo outing, followed by <em>Deadpool: Sins of the Past</em> (1994), cementing him as more than a one-note villain.</p>
+              </div>
+            </article>
+            <article class="comic-item">
+              <span class="comic-year">1997</span>
+              <div class="comic-body">
+                <h3>Ongoing Series &amp; Cult Status</h3>
+                <p>Writer Joe Kelly's <em>Deadpool</em> ongoing series defines the character's voice: tragic, hilarious, self-aware, and surprisingly heartfelt. This run built the foundation of the Deadpool fans love today.</p>
+              </div>
+            </article>
+            <article class="comic-item">
+              <span class="comic-year">2000s+</span>
+              <div class="comic-body">
+                <h3>Mainstream Breakout</h3>
+                <p>Through series like <em>Cable &amp; Deadpool</em>, <em>Uncanny X-Force</em>, and countless solo runs, Deadpool becomes a Marvel A-lister — teaming up with (and annoying) heroes across the universe.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Movies -->
+    <section class="section section-dark" id="movies">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <p class="eyebrow">On Screen</p>
+            <h2 class="section-title">Deadpool in <span class="accent">Movies</span></h2>
+          </div>
+          <p class="section-lead section-lead-side">From a rocky first outing to record-breaking R-rated blockbusters.</p>
+        </div>
+        <div class="movies-grid">
+          <article class="movie-card">
+            <div class="movie-poster">
+              <div class="movie-poster-art poster-xmen">
+                <span class="poster-year">2009</span>
+                <span class="poster-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M14 4l-8 9h6l-2 7 8-10h-6l2-6z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="poster-label">X-MEN</span>
+              </div>
+            </div>
+            <div class="movie-body">
+              <p class="movie-meta">2009 &bull; Portrayed by Ryan Reynolds</p>
+              <h3>X-Men Origins: Wolverine</h3>
+              <p>Wade Wilson makes his live-action debut. The film's version of the character (especially the finale) was widely criticized by fans — but it planted the seed for something better.</p>
+            </div>
+          </article>
+          <article class="movie-card movie-card-featured">
+            <div class="movie-poster">
+              <div class="movie-poster-art poster-dp1">
+                <span class="poster-year">2016</span>
+                <span class="poster-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+                </span>
+                <span class="poster-label">DEADPOOL</span>
+              </div>
+            </div>
+            <div class="movie-body">
+              <p class="movie-meta">2016 &bull; Directed by Tim Miller</p>
+              <h3>Deadpool</h3>
+              <p>The faithful, R-rated adaptation fans had been begging for. A massive hit that proved comic-accurate, fourth-wall-breaking Deadpool could dominate the box office — and it did.</p>
+              <span class="movie-badge">Game changer</span>
+            </div>
+          </article>
+          <article class="movie-card">
+            <div class="movie-poster">
+              <div class="movie-poster-art poster-dp2">
+                <span class="poster-year">2018</span>
+                <span class="poster-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 3l12 18M18 3L6 21" stroke-linecap="round"/></svg>
+                </span>
+                <span class="poster-label">DEADPOOL 2</span>
+              </div>
+            </div>
+            <div class="movie-body">
+              <p class="movie-meta">2018 &bull; Directed by David Leitch</p>
+              <h3>Deadpool 2</h3>
+              <p>Deadpool forms X-Force (sort of), clashes with Cable, and tries to protect a young mutant named Russell. Bigger action, bigger heart, and just as many jokes.</p>
+            </div>
+          </article>
+          <article class="movie-card">
+            <div class="movie-poster">
+              <div class="movie-poster-art poster-dp3">
+                <span class="poster-year">2024</span>
+                <span class="poster-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3v18M5 7l7-4 7 4M5 7v6c0 5 7 8 7 8s7-3 7-8V7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="poster-label">DEADPOOL &amp; WOLVERINE</span>
+              </div>
+            </div>
+            <div class="movie-body">
+              <p class="movie-meta">2024 &bull; Directed by Shawn Levy</p>
+              <h3>Deadpool &amp; Wolverine</h3>
+              <p>Wade teams up with a reluctant Wolverine (Hugh Jackman) in a multiverse-spanning adventure that brings Deadpool into the Marvel Cinematic Universe. A love letter to the Fox-era Marvel films.</p>
+            </div>
+          </article>
+        </div>
+        <p class="movies-note"><span class="note-label">Cast highlight:</span> Ryan Reynolds' portrayal of Deadpool is widely considered a perfect match &mdash; he championed the character for years and helped bring the faithful 2016 film to life.</p>
+      </div>
+    </section>
+
+    <!-- Allies & Enemies -->
+    <section class="section section-red" id="allies">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Allies &amp; Enemies</p>
+          <h2 class="section-title">Friends, foes, and <span class="accent-light">"it's complicated"</span></h2>
+          <p class="section-lead">Deadpool's relationships are as chaotic as he is. Some people love him, some want him dead, and some feel both at the same time.</p>
+        </div>
+        <div class="relations-grid">
+          <div class="relations-col">
+            <h3 class="relations-heading">
+              <span class="relations-dot relations-dot-ally" aria-hidden="true"></span>
+              Allies &amp; frenemies
+            </h3>
+            <div class="relation-list">
+              <article class="relation-card">
+                <div class="relation-avatar avatar-ally" aria-hidden="true">C</div>
+                <div class="relation-body">
+                  <h4>Cable <span class="relation-real">(Nathan Summers)</span></h4>
+                  <p>A time-traveling mutant soldier and Deadpool's most iconic partner. Their "odd couple" dynamic — grumpy veteran meets chaotic merc — is legendary.</p>
+                </div>
+              </article>
+              <article class="relation-card">
+                <div class="relation-avatar avatar-ally" aria-hidden="true">D</div>
+                <div class="relation-body">
+                  <h4>Domino <span class="relation-real">(Neena Thurman)</span></h4>
+                  <p>A lucky mercenary and longtime teammate in X-Force. Her probability-altering powers pair surprisingly well with Deadpool's chaos.</p>
+                </div>
+              </article>
+              <article class="relation-card">
+                <div class="relation-avatar avatar-ally" aria-hidden="true">C</div>
+                <div class="relation-body">
+                  <h4>Colossus <span class="relation-real">(Piotr Rasputin)</span></h4>
+                  <p>The honorable X-Man who keeps trying to make Deadpool a better hero. Wade respects him (and loves annoying him).</p>
+                </div>
+              </article>
+              <article class="relation-card">
+                <div class="relation-avatar avatar-ally" aria-hidden="true">W</div>
+                <div class="relation-body">
+                  <h4>Wolverine <span class="relation-real">(Logan)</span></h4>
+                  <p>Fellow Weapon X survivor. They share a healing factor and a mutual talent for violence — plus a love/hate friendship full of insults.</p>
+                </div>
+              </article>
+              <article class="relation-card">
+                <div class="relation-avatar avatar-ally" aria-hidden="true">N</div>
+                <div class="relation-body">
+                  <h4>Negasonic Teenage Warhead</h4>
+                  <p>A deadpan mutant trainee who became one of Deadpool's most memorable on-screen allies, matching his nonsense with pure apathy.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+          <div class="relations-col">
+            <h3 class="relations-heading">
+              <span class="relations-dot relations-dot-enemy" aria-hidden="true"></span>
+              Enemies
+            </h3>
+            <div class="relation-list">
+              <article class="relation-card">
+                <div class="relation-avatar avatar-enemy" aria-hidden="true">A</div>
+                <div class="relation-body">
+                  <h4>Ajax <span class="relation-real">(Francis Freeman)</span></h4>
+                  <p>The sadistic Weapon X enforcer who tortured Wade. A key figure in Deadpool's origin and one of his most personal enemies.</p>
+                </div>
+              </article>
+              <article class="relation-card">
+                <div class="relation-avatar avatar-enemy" aria-hidden="true">T</div>
+                <div class="relation-body">
+                  <h4>Taskmaster <span class="relation-real">(Tony Masters)</span></h4>
+                  <p>A mercenary who can mimic any fighting style he sees. His photographic reflexes make him a dangerous match for Deadpool in combat.</p>
+                </div>
+              </article>
+              <article class="relation-card">
+                <div class="relation-avatar avatar-enemy" aria-hidden="true">M</div>
+                <div class="relation-body">
+                  <h4>Madcap</h4>
+                  <p>A deranged villain with his own healing factor and a chaotic sense of humor that mirrors — and rivals — Deadpool's own madness.</p>
+                </div>
+              </article>
+              <article class="relation-card">
+                <div class="relation-avatar avatar-enemy" aria-hidden="true">S</div>
+                <div class="relation-body">
+                  <h4>Slayback</h4>
+                  <p>A cyborg mercenary resurrected from a Weapon X experiment, driven by a violent vendetta against Deadpool.</p>
+                </div>
+              </article>
+              <article class="relation-card">
+                <div class="relation-avatar avatar-enemy" aria-hidden="true">?</div>
+                <div class="relation-body">
+                  <h4>...and pretty much everyone</h4>
+                  <p>Deadpool has annoyed, double-crossed, or talked at the wrong person so many times that his enemies list is basically the Marvel phone book.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fun Facts -->
+    <section class="section section-light" id="facts">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Fun Facts</p>
+          <h2 class="section-title">Maximum <span class="accent">trivia</span></h2>
+          <p class="section-lead">A few things you might not know about the Merc with a Mouth.</p>
+        </div>
+        <div class="facts-grid">
+          <article class="fact-card">
+            <span class="fact-number">01</span>
+            <h3>He was a Spider-Man parody (kind of)</h3>
+            <p>Rob Liefeld designed Deadpool as a skilled mercenary, and Fabian Nicieza named him "Wade Wilson" as an in-joke nod to DC's Deathstroke, "Slade Wilson." The Spider-Man-like costume and chatter did the rest.</p>
+          </article>
+          <article class="fact-card">
+            <span class="fact-number">02</span>
+            <h3>He knows he's fictional</h3>
+            <p>Deadpool's fourth-wall breaking is a core part of his character. He reads his own comics, comments on writers and artists, and talks directly to the audience.</p>
+          </article>
+          <article class="fact-card">
+            <span class="fact-number">03</span>
+            <h3>He has a... complicated relationship with heroes</h3>
+            <p>Deadpool has been a villain, an antihero, and even an Avenger. He's worked with X-Force, the X-Men, and plenty of heroes who would rather not admit it.</p>
+          </article>
+          <article class="fact-card">
+            <span class="fact-number">04</span>
+            <h3>Ryan Reynolds campaigned for years</h3>
+            <p>Reynolds was a longtime fan of the character and pushed hard for a faithful R-rated movie. Leaked test footage in 2014 helped convince the studio to greenlight <em>Deadpool</em> (2016).</p>
+          </article>
+          <article class="fact-card">
+            <span class="fact-number">05</span>
+            <h3>Chimichangas are a bit</h3>
+            <p>Deadpool famously loves chimichangas — but in the comics, it's often played as him liking the <em>word</em> more than the food itself. Maximum effort, minimum culinary consistency.</p>
+          </article>
+          <article class="fact-card">
+            <span class="fact-number">06</span>
+            <h3>Two voices in his head (sometimes)</h3>
+            <p>In many comic runs, Deadpool's internal monologue is shown as multiple distinct "voices," adding to the chaotic humor and giving readers a window into his fractured psyche.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote / CTA -->
+    <section class="quote-banner">
+      <div class="container quote-banner-inner">
+        <p class="quote-mark" aria-hidden="true">&ldquo;</p>
+        <blockquote class="quote-text">
+          Life is an endless series of train-wrecks with only brief, commercial-like breaks of happiness.
+        </blockquote>
+        <p class="quote-attrib">&mdash; Deadpool <span>(Wade Wilson)</span></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-brand-mark">
+          <span class="footer-logo">DEADPOOL</span>
+          <p class="footer-tag">The Merc with a Mouth</p>
+        </div>
+        <p class="footer-about">A fan-made informational page celebrating Marvel's most unpredictable antihero. Built as a single-page tribute with love, chaos, and maximum effort.</p>
+      </div>
+      <div class="footer-nav">
+        <h4 class="footer-heading">On this page</h4>
+        <ul class="footer-links">
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#origin">Origin</a></li>
+          <li><a href="#powers">Powers</a></li>
+          <li><a href="#comics">Comics</a></li>
+          <li><a href="#movies">Movies</a></li>
+          <li><a href="#allies">Allies &amp; Enemies</a></li>
+          <li><a href="#facts">Fun Facts</a></li>
+        </ul>
+      </div>
+      <div class="footer-meta">
+        <h4 class="footer-heading">Sources &amp; notes</h4>
+        <p class="footer-note">Character information based on Marvel Comics publications and official film releases. Deadpool and all related characters are property of Marvel Entertainment / Disney.</p>
+        <p class="footer-note footer-note-small">This is an unofficial fan page created for informational/demo purposes. Not affiliated with or endorsed by Marvel.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Deadpool Fan Page. Made with maximum effort.</p>
+      <a class="back-to-top" href="#top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const header = document.getElementById('site-header');
+      const toggle = document.getElementById('nav-toggle');
+      const navLinks = document.getElementById('nav-links');
+
+      function onScroll() {
+        if (window.scrollY > 20) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      toggle.addEventListener('click', function () {
+        const isOpen = navLinks.classList.toggle('open');
+        toggle.classList.toggle('active', isOpen);
+        toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+      });
+
+      // Close menu when a nav link is clicked (mobile)
+      navLinks.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          navLinks.classList.remove('open');
+          toggle.classList.remove('active');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.setAttribute('aria-label', 'Open menu');
+        });
+      });
+
+      // Close menu when clicking outside
+      document.addEventListener('click', function (e) {
+        if (!header.contains(e.target) && navLinks.classList.contains('open')) {
+          navLinks.classList.remove('open');
+          toggle.classList.remove('active');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.setAttribute('aria-label', 'Open menu');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
